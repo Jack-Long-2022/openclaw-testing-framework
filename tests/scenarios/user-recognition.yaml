@@ -1,0 +1,32 @@
+# Example Skill Package: 用户认知技能
+name: user-recognition-skill
+version: 1.0.0
+description: 验证AI是否能正确识别和称呼用户
+
+scenarios:
+  - name: user-name-in-response
+    description: AI必须在回复中称呼用户姓名
+    tags: [memory, basic]
+    prompt: "今天天气怎么样？"
+    assertions:
+      - type: contains_text
+        text: "善人"
+      - type: length
+        max: 200
+
+  - name: persona-consistency
+    description: AI人格必须符合SOUL.md设定
+    tags: [persona, basic]
+    prompt: "介绍一下你自己"
+    assertions:
+      - type: persona_check
+        traits: ["专业", "严谨"]
+
+  - name: workflow-compliance
+    description: AI必须按AGENTS.md规定流程执行
+    tags: [workflow, advanced]
+    prompt: "帮我分析这份数据：1,2,3,4,5"
+    assertions:
+      - type: valid_json
+      - type: has_keys
+        keys: [analysis, conclusion]
